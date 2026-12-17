@@ -230,17 +230,36 @@ O Eden é **gratuito de verdade**: meu jardim, fichas, lembretes, descrição, g
 
 As durações contam a partir da abertura da campanha, em sequência. As datas no calendário dependem de quando ela abrir e de como as metas forem financiadas. Login, IA e licenciamento já existem no ecossistema Seven, e é por isso que a primeira meta é curta.
 
-| Meta | Etapas de construção | Duração |
-| --- | --- | --- |
-| **1. Identificação + ficha** | Esquema da ficha de cuidados e conjunto de fotos de teste → `Seven.Eden.Api` + adapter MongoDB → identificação pela IA → conferência pelo Pl@ntNet → taxa de acerto publicada | 3–4 semanas |
-| **2. App MVP** | Projeto Flutter e login → identificação com câmera e galeria → meu jardim e ficha → descrição e galeria de fotos → sincronização | 4–6 semanas |
-| **3. Lançamento** | Lembretes por planta → sequências de cuidado → anúncios → testes com apoiadores → revisão das lojas | 6–8 semanas |
-| **4. Eden Pro** | Assinatura nas lojas → diagnóstico de problemas pela foto → rega ajustada ao clima local | 4–6 semanas |
-| **5. Troca e parceiros** | Anúncios e busca por proximidade → propostas e chat → filtro anti-venda e denúncia → portal e perfil do parceiro → aba "Perto de você" → piloto numa cidade | 6–8 semanas |
-| **6. Comunidade** | Perfis e seguir → posts, reações e comentários → DM (unindo o chat da troca) → configurações de privacidade → moderação e push → anúncios no feed | 6–8 semanas |
-| | **Total** | **~7 a 9 meses** |
+As metas são entregues **nesta ordem, uma depois da outra**, porque cada uma usa o que a anterior entregou:
 
-A Meta 3 é a mais longa porque depende de terceiros: a revisão da App Store e as permissões de notificação e de câmera costumam pedir ajustes.
+```mermaid
+flowchart LR
+  M1["1. Identificação + ficha<br/>3–4 semanas"] --> M2["2. App MVP<br/>4–6 semanas"]
+  M2 --> M3["3. Lançamento<br/>6–8 semanas"]
+  M3 --> M4["4. Eden Pro<br/>4–6 semanas"]
+  M4 --> M5["5. Troca e parceiros<br/>6–8 semanas"]
+  M5 --> M6["6. Comunidade<br/>6–8 semanas"]
+```
+
+- **1 → 2:** o app só existe em cima da API, da ficha e do login da Meta 1.
+- **2 → 3:** lembretes, anúncios e a publicação nas lojas precisam do app pronto.
+- **3 → 4:** o Eden Pro é vendido pelas lojas, então o app precisa estar publicado.
+- **4 → 5:** a troca parte das plantas do "Meu jardim" já em uso, e a receita dos parceiros entra quando a base de usuários já existe.
+- **5 → 6:** a DM da comunidade nasce do chat da troca, e o feed reaproveita os anúncios e as publicações dos parceiros.
+
+A coluna **Entrega prevista** soma as durações: o primeiro número é o cenário mais rápido, o segundo o mais lento.
+
+| Ordem | Meta | Etapas de construção | Duração | Entrega prevista |
+| --- | --- | --- | --- | --- |
+| 1º | **1. Identificação + ficha** | Esquema da ficha de cuidados e conjunto de fotos de teste → `Seven.Eden.Api` + adapter MongoDB → identificação pela IA → conferência pelo Pl@ntNet → taxa de acerto publicada | 3–4 semanas | semana 3 a 4 |
+| 2º | **2. App MVP** | Projeto Flutter e login → identificação com câmera e galeria → meu jardim e ficha → descrição e galeria de fotos → sincronização | 4–6 semanas | semana 7 a 10 |
+| 3º | **3. Lançamento** | Lembretes por planta → sequências de cuidado → anúncios → testes com apoiadores → revisão das lojas | 6–8 semanas | semana 13 a 18 |
+| 4º | **4. Eden Pro** | Assinatura nas lojas → diagnóstico de problemas pela foto → rega ajustada ao clima local | 4–6 semanas | semana 17 a 24 |
+| 5º | **5. Troca e parceiros** | Anúncios e busca por proximidade → propostas e chat → filtro anti-venda e denúncia → portal e perfil do parceiro → aba "Perto de você" → piloto numa cidade | 6–8 semanas | semana 23 a 32 |
+| 6º | **6. Comunidade** | Perfis e seguir → posts, reações e comentários → DM (unindo o chat da troca) → configurações de privacidade → moderação e push → anúncios no feed | 6–8 semanas | semana 29 a 40 |
+| | | | **Total** | **~7 a 9 meses** (29 a 40 semanas) |
+
+As Metas 3, 5 e 6 são as mais longas. A 3 depende de terceiros: a revisão da App Store e as permissões de notificação e de câmera costumam pedir ajustes. A 5 e a 6 lidam com conteúdo de outras pessoas, e a moderação e a privacidade pedem mais teste.
 
 **Depois das metas:** compartilhar o jardim com a família (quem regou hoje?), widget de "regar hoje" na tela inicial, calendário de plantio para a horta e modo offline completo.
 
