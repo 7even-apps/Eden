@@ -35,17 +35,17 @@
 - Create: `assets/brand/eden-tema.png` (cópia de `~/Downloads/Tema@2x.png`)
 - Create: `assets/brand/eden-logo-escuro.png`, `eden-logo-claro.png`, `eden-icone.png` (recortes de `~/Downloads/Logo@2x.png`, 2560×1600)
 
-- [ ] Recortar com `sips -c <alt> <larg> --cropOffset <y> <x>`: card escuro ≈ (49,49)–(2509,924), card creme ≈ (49,971)–(1295,1550), ícone verde ≈ (1452,1061)–(1792,1401).
-- [ ] Olhar cada recorte (Read da imagem): o símbolo e o texto estão inteiros e não sobra borda de outro card.
-- [ ] Commit: `docs: identidade visual do Eden (logo, ícone e tema)`.
+- [x] Recortar com `sips -c <alt> <larg> --cropOffset <y> <x>`: card escuro ≈ (49,49)–(2509,924), card creme ≈ (49,971)–(1295,1550), ícone verde ≈ (1452,1061)–(1792,1401).
+- [x] Olhar cada recorte (Read da imagem): o símbolo e o texto estão inteiros e não sobra borda de outro card.
+- [x] Commit: `docs: identidade visual do Eden (logo, ícone e tema)`.
 
 ### Task 2: README
 
 **Files:**
 - Modify: `README.md`
 
-- [ ] Escrever as seções da "Estrutura do README" do spec, na ordem dela.
-- [ ] Validar o JSON da ficha: extrair o bloco ```json e rodar `python3 -m json.tool` → sem erro.
-- [ ] Validar o mermaid: `npx -y @mermaid-js/mermaid-cli -i <bloco>.mmd -o <scratch>/x.svg` → gera o SVG.
-- [ ] Conferir os links relativos: cada `](caminho)` e `src="caminho"` local existe.
-- [ ] Commit: `docs: README completo do Eden`.
+- [x] Escrever as seções da "Estrutura do README" do spec, na ordem dela.
+- [x] Validar o JSON da ficha: extrair o bloco ```json e rodar `python3 -m json.tool` → sem erro.
+- [x] Validar o mermaid: `npx -y @mermaid-js/mermaid-cli -i <bloco>.mmd -o <scratch>/x.svg` → gera o SVG.
+- [x] Conferir os links relativos: cada `](caminho)` e `src="caminho"` local existe.
+- [x] Commit: `docs: README completo do Eden`.
