@@ -9,7 +9,7 @@
 
 <p align="center">
   <strong>Suas plantas, bem cuidadas.</strong><br>
-  Tire uma foto e a IA diz que planta é e como cuidar dela. Depois o app lembra a rega, o adubo e a poda de cada uma, e guarda tudo sincronizado na nuvem.
+  Tire uma foto e a IA diz que planta é e como cuidar dela. Depois o app lembra a rega, o adubo e a poda de cada uma, e guarda tudo sincronizado na nuvem. Sobrou muda? Troque ou doe para alguém perto de você.
 </p>
 
 <p align="center">
@@ -40,7 +40,7 @@ O resultado é rega demais ou de menos, planta no lugar errado e a sensação de
 
 ## O que é
 
-O Eden é um app mobile nativo e gratuito que identifica plantas com IA e acompanha o cuidado de cada uma, em três passos.
+O Eden é um app mobile nativo e gratuito que identifica plantas com IA e acompanha o cuidado de cada uma, em três passos. Depois, ele conecta você a quem troca mudas e aos hortos e lojas de jardinagem perto de você.
 
 ### 1. Fotografar
 
@@ -58,6 +58,21 @@ A IA reconhece a espécie e monta a **ficha de cuidados do Eden**: luz, rega por
 - **Galeria de fotos:** acompanhe o crescimento da sua própria planta, foto a foto.
 - **Sincronizado na nuvem:** troque de celular sem perder o jardim.
 - **Login simples:** só com **Google** ou **Apple**, sem senha nova para lembrar.
+
+### Troca e doação de mudas
+
+- **Anuncie uma planta ou muda sua:** direto do "Meu jardim", com a espécie, as fotos e a ficha já preenchidas.
+- **Troca ou doação:** quem se interessar oferece uma planta em troca, ou você marca o anúncio como doação.
+- **Perto de você:** busca por espécie e por distância. O app mostra o bairro e uma distância aproximada, **nunca o seu endereço**.
+- **Chat para combinar:** abre só depois que você aceita uma proposta, sem expor o seu telefone.
+- **Sem venda, nunca:** o Eden não permite transação comercial entre usuários. Anúncios e mensagens com preço ou Pix são barrados.
+
+### Hortos, lojas e jardineiros perto de você
+
+- **Parceiros do Eden:** hortos e viveiros, lojas de material de jardinagem e serviços de jardinagem e paisagismo cadastrados na plataforma.
+- **Aba "Perto de você":** lista e mapa por categoria, com horário, rota, WhatsApp, telefone e site.
+- **Publicações dos parceiros:** novidades, espécies que chegaram e oficinas, sempre com o selo **Parceiro**.
+- **A compra é na loja:** o Eden apresenta o parceiro, mas não vende nem intermedeia nada.
 
 ### Como a ficha fica na tela
 
@@ -87,10 +102,12 @@ A IA reconhece a espécie e monta a **ficha de cuidados do Eden**: luz, rega por
 - **Quem herdou ou ganhou uma planta** e não faz ideia de qual é.
 - **Quem tem pets ou crianças** e quer saber o que é seguro ter em casa.
 - **Quem cultiva temperos e uma horta pequena** na varanda ou no quintal.
+- **Quem tem mudas sobrando** e prefere trocar ou doar a jogar fora.
+- **Hortos, lojas e jardineiros** que querem ser encontrados por quem cuida de plantas no bairro.
 
 ## O que a campanha financia
 
-A campanha financia **construir o Eden e manter a IA rodando** até o app se pagar com anúncios. Ela está dividida em quatro metas, e cada meta só conta como entregue com **commit público e nota de entrega** neste repositório.
+A campanha financia **construir o Eden e manter a IA rodando** até o app se pagar com anúncios, o Eden Pro e os parceiros locais. Ela está dividida em cinco metas, e cada meta só conta como entregue com **commit público e nota de entrega** neste repositório.
 
 | Meta | Entrega | Prova | Valor |
 | --- | --- | --- | --- |
@@ -98,7 +115,8 @@ A campanha financia **construir o Eden e manter a IA rodando** até o app se pag
 | **2. App MVP** | App Flutter com meu jardim, identificação pela câmera e pela galeria, descrição pessoal, galeria de fotos e sincronização na nuvem | Build de teste (TestFlight e teste interno do Google Play) | US$ 260 |
 | **3. Lançamento** | Lembretes por planta, sequências de cuidado, anúncios, publicação nas lojas + 3 primeiros meses no ar | App publicado na App Store e no Google Play | US$ 530 |
 | **4. Eden Pro** | Plano pago opcional, diagnóstico de problemas pela foto, rega ajustada ao clima local + meses 4 a 6 no ar | Plano ativo nas lojas e diagnóstico em produção | US$ 410 |
-| | | **Total** | **US$ 1.260** |
+| **5. Troca e parceiros** | Troca e doação de mudas com chat e moderação, portal do parceiro, aba "Perto de você" + meses 7 a 9 no ar | Trocas concluídas e primeiros parceiros ativos na cidade-piloto | US$ 530 |
+| | | **Total** | **US$ 1.790** |
 
 **Para onde vai o dinheiro, em ordem de prioridade:**
 
@@ -109,17 +127,17 @@ A campanha financia **construir o Eden e manter a IA rodando** até o app se pag
 
 ### Custo estimado
 
-A meta total cobre a construção (~5 meses) e os **6 primeiros meses com o app no ar**. O valor não inclui as horas de desenvolvimento nem a marca.
+A meta total cobre a construção (~7 meses) e os **9 primeiros meses com o app no ar**. O valor não inclui as horas de desenvolvimento nem a marca.
 
 | Item | Como foi calculado | Valor |
 | --- | --- | --- |
 | Lojas | Apple Developer US$ 99/ano + Google Play US$ 25 (uma vez) | US$ 124 |
-| Construção | ~5 meses × (infra ~US$ 30 + IA de testes ~US$ 20) | US$ 250 |
-| Operação | 6 meses × (infra e fotos ~US$ 60 + IA ~US$ 60 para ~2 mil usuários ativos) | US$ 720 |
-| Margem | ~15%, arredondada por meta | US$ 166 |
-| **Total** | | **~US$ 1.260** |
+| Construção | ~7 meses × (infra ~US$ 30 + IA de testes ~US$ 20) | US$ 350 |
+| Operação | 9 meses × (infra e fotos ~US$ 60 + IA ~US$ 60 para ~2 mil usuários ativos) | US$ 1.080 |
+| Margem | ~15%, arredondada por meta | US$ 236 |
+| **Total** | | **~US$ 1.790** |
 
-Cada meta recebe a sua parte: as lojas entram na Meta 2 (o TestFlight exige a conta Apple), e a operação se divide entre as Metas 3 e 4.
+Cada meta recebe a sua parte: as lojas entram na Meta 2 (o TestFlight exige a conta Apple), e a operação se divide entre as Metas 3, 4 e 5. A troca não usa IA: são textos e fotos, então custa pouco além da infraestrutura.
 
 **Quanto custa a IA por identificação.** Uma foto com o pedido gasta cerca de 2 mil tokens de entrada, e a ficha de cuidados, cerca de 1,5 mil de saída.
 
@@ -140,7 +158,7 @@ A conta usa **~US$ 0,015 por operação de IA**, já contando novas tentativas, 
 | 2.000 | ~US$ 60 | ~US$ 45 a 60 | ~US$ 105 a 120 |
 | 10.000 | ~US$ 300 | ~US$ 100 a 140 | ~US$ 400 a 440 |
 
-Acima de ~2 mil usuários, quem paga a IA são os anúncios, o limite mensal do plano grátis e o Eden Pro. Um **teto de gasto mensal** no backend corta as chamadas de IA se o mês sair do previsto, então a conta nunca foge do controle.
+Acima de ~2 mil usuários, quem paga a IA são os anúncios, o limite mensal do plano grátis, o Eden Pro e a mensalidade dos parceiros locais. Um **teto de gasto mensal** no backend corta as chamadas de IA se o mês sair do previsto, então a conta nunca foge do controle.
 
 > Preços consultados em dezembro de 2026 e sujeitos a mudança. A campanha vai publicar o custo real ao fim de cada meta.
 
@@ -150,7 +168,7 @@ Acima de ~2 mil usuários, quem paga a IA são os anúncios, o limite mensal do 
 
 - **Testador antecipado:** acesso às builds de teste antes do lançamento.
 - **Créditos:** seu nome na tela "Quem apoiou o Eden".
-- **Voz no roadmap:** voto nas próximas funcionalidades depois da Meta 4.
+- **Voz no roadmap:** voto nas próximas funcionalidades depois da Meta 5.
 
 ## Limites honestos
 
@@ -160,7 +178,10 @@ Acima de ~2 mil usuários, quem paga a IA são os anúncios, o limite mensal do 
 - **A toxicidade para pets é informativa.** Ela vem de bases públicas e da ficha da espécie. Se o seu animal comeu uma planta, procure um veterinário.
 - **Os lembretes dependem do celular.** Eles são notificações locais e precisam da sua permissão. Se o sistema economizar bateria demais, um aviso pode atrasar.
 - **O plano gratuito tem limite mensal de IA.** É ele que mantém o app gratuito. O limite é generoso, e anúncios com recompensa liberam identificações extras.
-- **Não é rede social nem loja de plantas.** O Eden cuida do seu jardim, e não vende nada nele.
+- **Troca e doação, nunca venda.** O Eden não é loja de plantas nem marketplace. Não há pagamento entre usuários no app, e anúncios com preço são removidos.
+- **O encontro da troca é por sua conta.** O Eden esconde o seu endereço, sugere lugar público e permite bloquear e denunciar, mas não confere a planta nem a pessoa do outro lado.
+- **Planta da natureza não entra.** É proibido anunciar planta tirada da mata ou espécie protegida. A toxicidade da ficha aparece no anúncio.
+- **Parceiro não é garantia.** O Eden verifica o CNPJ antes do cadastro, mas o produto e o serviço são do parceiro, e a compra acontece fora do app.
 
 ## Modelo de negócio
 
@@ -172,11 +193,15 @@ O Eden é **gratuito de verdade**: meu jardim, fichas, lembretes, descrição, g
 | Identificações por IA | Limite mensal + extras por anúncio com recompensa | Ilimitadas |
 | Diagnóstico de problemas pela foto | — | ✓ |
 | Rega ajustada ao clima local | — | ✓ |
+| Troca e doação de mudas | ✓ | ✓ |
+| Hortos, lojas e jardineiros perto de você | ✓ | ✓ |
 | Anúncios | Discretos, nunca na identificação nem nos lembretes | Sem anúncios |
 
 - **Anúncios discretos:** aparecem em pontos neutros (lista do jardim, depois de salvar uma planta), **nunca durante a identificação nem dentro de um lembrete**.
 - **Anúncio com recompensa:** "assista e ganhe +1 identificação por IA".
 - **Eden Pro:** assinatura opcional pelas lojas, usando o licenciamento que o ecossistema Seven já tem.
+- **Parceiros locais:** hortos, lojas e serviços de jardinagem pagam uma mensalidade, cobrada fora do app num portal web, para ter perfil, publicações e presença na busca. O plano *Destaque* coloca o parceiro no topo da busca da região e num atalho discreto da ficha ("onde encontrar substrato perto de você"), nunca na identificação nem num lembrete. Os primeiros parceiros da cidade-piloto não pagam durante o teste.
+- **Sem comissão sobre venda:** o Eden não intermedeia nenhuma compra, nem entre usuários nem com parceiros.
 - **Seus dados não são vendidos.** As fotos e os dados do seu jardim servem só para o app funcionar para você.
 
 ## Roadmap
@@ -189,7 +214,8 @@ As durações contam a partir da abertura da campanha, em sequência. As datas n
 | **2. App MVP** | Projeto Flutter e login → identificação com câmera e galeria → meu jardim e ficha → descrição e galeria de fotos → sincronização | 4–6 semanas |
 | **3. Lançamento** | Lembretes por planta → sequências de cuidado → anúncios → testes com apoiadores → revisão das lojas | 6–8 semanas |
 | **4. Eden Pro** | Assinatura nas lojas → diagnóstico de problemas pela foto → rega ajustada ao clima local | 4–6 semanas |
-| | **Total** | **~4 a 6 meses** |
+| **5. Troca e parceiros** | Anúncios e busca por proximidade → propostas e chat → filtro anti-venda e denúncia → portal e perfil do parceiro → aba "Perto de você" → piloto numa cidade | 6–8 semanas |
+| | **Total** | **~5,5 a 8 meses** |
 
 A Meta 3 é a mais longa porque depende de terceiros: a revisão da App Store e as permissões de notificação e de câmera costumam pedir ajustes.
 
@@ -224,13 +250,16 @@ flowchart LR
   EdenApi --> LLM["Seven.Adapters.LLM<br/>teto de gasto e registro de uso"]
   LLM --> Providers["Provedores de IA"]
   EdenApi -- "confiança baixa" --> Botanica["Pl@ntNet / Plant.id"]
+  Portal["Portal web do parceiro"] -- "HTTPS + JWT" --> EdenApi
+  Portal -- "login e licença do parceiro" --> Abraham
 ```
 
 | Peça | O que faz | Origem |
 | --- | --- | --- |
 | **App Flutter** | Interface, câmera, meu jardim, galeria, lembretes como notificações locais, anúncios | Este repositório, seguindo as convenções dos apps Flutter do Seven (`kairos-shared`) |
-| **Seven.Eden.Api** | Endpoints do Eden: identificação, fichas, plantas, fotos, histórico de cuidado | Novo host no monorepo Seven |
-| **Abraham** | Login Google/Apple (validação JWKS), contas, licenças (Eden Pro) | Existente no Seven |
+| **Seven.Eden.Api** | Endpoints do Eden: identificação, fichas, plantas, fotos, histórico de cuidado, anúncios de troca, propostas, chat e parceiros | Novo host no monorepo Seven |
+| **Portal do parceiro** | Cadastro, perfil, publicações e mensalidade de hortos, lojas e serviços (Meta 5) | Novo app web |
+| **Abraham** | Login Google/Apple (validação JWKS), contas, licenças (Eden Pro e planos de parceiro) | Existente no Seven |
 | **Seven.Adapters.LLM** | Chamadas de IA em 5 provedores, roteamento por propósito, teto de gasto e registro de custo | Existente no Seven |
 | **Seven.Adapters.MongoDB** | Persistência do domínio Eden | Novo adapter no Seven |
 | **Pl@ntNet / Plant.id** | Conferência botânica quando a IA tem pouca confiança | Serviços externos |
@@ -248,6 +277,13 @@ flowchart LR
 4. Se a confiança vier abaixo do limite, a foto vai para o **Pl@ntNet**, dentro da cota grátis, ou para o **Plant.id** se a cota acabar. O resultado botânico corrige a espécie, e a IA refaz a ficha para ela.
 5. A ficha passa por validação de esquema, e o que não for válido volta marcado para revisão.
 6. O app mostra a espécie, a confiança e até duas alternativas. O usuário confirma, e a planta entra no jardim com os lembretes agendados.
+
+### Troca e parceiros
+
+- **Coleções novas no MongoDB:** `anuncios`, `propostas`, `conversas`, `parceiros` e `publicacoes`. Anúncios e parceiros guardam um ponto geográfico com índice `2dsphere`, e a API devolve só o bairro e a distância arredondada.
+- **Anúncio:** `tipo` é `troca` ou `doacao`. O `status` segue `ativo` → `reservado` → `concluido` (ou `removido`).
+- **Proposta:** lista as plantas oferecidas e uma mensagem. O chat só existe depois que a proposta é `aceita`.
+- **Filtro anti-venda:** roda na API, em anúncios e mensagens, antes de gravar. As denúncias vão para uma fila de moderação.
 
 ## Ficha de cuidados
 
@@ -319,7 +355,7 @@ A ficha é o coração do Eden: **toda** identificação, de qualquer planta, vi
 | IA | `Seven.Adapters.LLM` (Anthropic, Gemini, Vertex AI, OpenAI, Azure OpenAI), com teto de gasto |
 | Botânica | Pl@ntNet API (cota grátis) e Plant.id (reserva paga) |
 | Lembretes | Notificações locais agendadas no aparelho |
-| Monetização | SDK de anúncios no app e assinatura Eden Pro pelas lojas |
+| Monetização | SDK de anúncios no app, assinatura Eden Pro pelas lojas e mensalidade de parceiros pelo portal web |
 
 ## Estrutura do repositório
 
