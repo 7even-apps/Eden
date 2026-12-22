@@ -283,7 +283,8 @@ flowchart LR
   App --> Camera
   App -- "agenda lembretes" --> Notif
   App --> Ads
-  App -- "login Google / Apple" --> Abraham["Abraham API<br/>identidade e licenças"]
+  App -- "login Google / Apple" --> Emet["Emet<br/>login do Seven"]
+  App -- "perfil e licença" --> Abraham["Abraham API<br/>identidade e licenças"]
   App -- "HTTPS + JWT" --> EdenApi["Seven.Eden.Api<br/>.NET 10 Minimal API"]
 
   EdenApi -- "valida sessão e plano" --> Abraham
@@ -304,7 +305,8 @@ flowchart LR
 | **App Flutter** | Interface, câmera, meu jardim, galeria, lembretes como notificações locais, anúncios | Este repositório, seguindo as convenções dos apps Flutter do Seven (`kairos-shared`) |
 | **Seven.Eden.Api** | Endpoints do Eden: identificação, fichas, plantas, fotos, histórico de cuidado, anúncios de troca, propostas, parceiros, comunidade (perfis, feed, comentários, reações) e DM em tempo real (SignalR) | Novo host no monorepo Seven |
 | **Portal do parceiro** | Cadastro, perfil, publicações e mensalidade de hortos, lojas e serviços (Meta 5) | Novo app web |
-| **Abraham** | Login Google/Apple (validação JWKS), contas, licenças (Eden Pro e planos de parceiro) | Existente no Seven |
+| **Emet** | Login Google/Apple (validação do token do provedor), refresh e sessões | Existente no Seven |
+| **Abraham** | Contas, licenças (Eden Pro e planos de parceiro) e telemetria de erros do app | Existente no Seven |
 | **Seven.Adapters.LLM** | Chamadas de IA em 5 provedores, roteamento por propósito, teto de gasto e registro de custo | Existente no Seven |
 | **Seven.Adapters.MongoDB** | Persistência do domínio Eden | Novo adapter no Seven |
 | **Firebase Cloud Messaging** | Push de novos seguidores, reações, comentários e DMs (Meta 6) | Serviço externo |
@@ -403,7 +405,7 @@ A ficha é o coração do Eden: **toda** identificação, de qualquer planta, vi
 | Camada | Tecnologia |
 | --- | --- |
 | App | Flutter (iOS e Android) |
-| Login | Google Sign-In e Sign in with Apple, validados no Abraham |
+| Login | Google Sign-In e Sign in with Apple, validados no Emet (login do Seven) |
 | API | .NET 10 Minimal API (`Seven.Eden.Api`), arquitetura hexagonal do Seven (`Domain` ← `Application` ← `Adapters` ← `Api`) |
 | Banco | MongoDB Atlas |
 | Fotos | Armazenamento de objetos compatível com S3 (Cloudflare R2 ou similar) |
@@ -424,7 +426,7 @@ A ficha é o coração do Eden: **toda** identificação, de qualquer planta, vi
 │   └── superpowers/
 │       ├── specs/             # desenhos aprovados
 │       └── plans/             # planos de implementação
-└── app/                       # app Flutter (a partir da Meta 2)
+└── app/                       # app Flutter: base e login prontos (ver app/README.md)
 ```
 
 O backend (`Seven.Eden.Api` e `Seven.Adapters.MongoDB`) vive no monorepo **seven**, junto com o Abraham e o adapter de IA que ele reaproveita.
