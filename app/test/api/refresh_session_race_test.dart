@@ -10,8 +10,6 @@ import 'package:http/testing.dart';
 
 import 'http/refresh_interceptor_harness.dart';
 
-/// O refresh fica parado até o teste soltar a resposta, para a sessão mudar
-/// no meio dele.
 Future<http.StreamedResponse> _sendStaleRequest(
   Completer<http.Response> refreshReply,
 ) {
