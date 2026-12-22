@@ -73,5 +73,8 @@ flutter build apk --debug && flutter build ios --debug --no-codesign
 - **`compileSdk = 37`** por causa do `flutter_secure_storage` 11.
 - **`AppConfig` falha rápido** se a URL de uma API resolver para localhost num build de release.
 - O URL scheme do Google no iOS vem de `ios/Flutter/Google.xcconfig` (gitignorado, opcional).
+- **O repo é público: PR de fork roda sempre no `ubuntu-latest`.** O `CI_RUNNER_LINUX` da org só vale
+  para push e PR do próprio repo (`runs-on` do `app.yml`), para código de terceiros nunca chegar a
+  um runner self-hosted. Não simplifique para o `runs-on` dos repos privados.
 - **Build de release quebra onde o debug passa.** Upgrade de Flutter, `compileSdk` ou plugin só está
   verificado depois de `flutter build apk --release`.

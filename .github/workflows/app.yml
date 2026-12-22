@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   flutter:
-    runs-on: ${{ fromJSON(vars.CI_RUNNER_LINUX || '["ubuntu-latest"]') }}
+    runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && fromJSON(vars.CI_RUNNER_LINUX || '["ubuntu-latest"]') || 'ubuntu-latest' }}
     timeout-minutes: 20
     permissions:
       contents: read
