@@ -342,6 +342,12 @@ class _RefreshInterceptorClient extends http.BaseClient {
         httpClient: refreshClient,
       );
 
+      // A sessão pode ter mudado enquanto o refresh estava no ar (saída ou
+      // outra conta entrando). A resposta só vale para o token que foi
+      // enviado: sem isso ela ressuscitaria a sessão de quem saiu ou
+      // sobrescreveria (ou deslogaria) a conta nova.
+      if (authSession.refreshToken != refreshToken) return false;
+
       if (result.statusCode == 401 || result.statusCode == 403) {
         await authSession.signOutLocalOnly();
         return false;
