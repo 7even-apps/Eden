@@ -13,7 +13,7 @@ class FlutterSecureKeyValueStore implements SecureKeyValueStore {
 
   static const _defaultStorage = FlutterSecureStorage(
     iOptions: IOSOptions(
-      accessibility: KeychainAccessibility.first_unlock,
+      accessibility: KeychainAccessibility.first_unlock_this_device,
     ),
   );
 
