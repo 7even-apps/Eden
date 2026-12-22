@@ -23,6 +23,8 @@ flutter run
 ```bash
 flutter analyze                   # tem de sair limpo
 ./tool/coverage.sh --check 85     # cobertura REAL, sem os arquivos gerados
+(cd tool/comments && dart pub get && dart run bin/comments.dart --check)   # sem comentários
+bash tool/check-claude-md.sh      # CLAUDE.md contra o código
 flutter build apk --debug
 flutter build ios --debug --no-codesign
 ```

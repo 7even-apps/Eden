@@ -2,19 +2,35 @@ name: app
 
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     paths: ["app/**", ".github/workflows/app.yml"]
   push:
     branches: [main]
     paths: ["app/**", ".github/workflows/app.yml"]
 
+concurrency:
+  group: app-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   flutter:
-    runs-on: ubuntu-latest
+    runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && fromJSON(vars.CI_RUNNER_LINUX || '["ubuntu-latest"]') || 'ubuntu-latest' }}
+    timeout-minutes: 20
+    permissions:
+      contents: read
     defaults:
       run:
         working-directory: app
     steps:
-      - uses: actions/checkout@v4
+      - name: Rascunho — gate não avaliado
+        if: github.event_name == 'pull_request' && github.event.pull_request.draft == true
+        working-directory: .
+        run: |
+          echo "::error::PR em rascunho: o gate NÃO foi avaliado. Marque 'Ready for review' para rodar a verificação."
+          exit 1
+      - uses: actions/checkout@v7
+      - name: CLAUDE.md anti-drift guard
+        run: bash tool/check-claude-md.sh
       - name: Versão do Flutter
         id: version
         run: echo "flutter=$(cat .flutter-version)" >> "$GITHUB_OUTPUT"
@@ -25,6 +41,12 @@ jobs:
           cache: true
       - run: cp assets/env/env.example assets/env/local.env
       - run: flutter pub get
+      - name: Sem comentários
+        working-directory: app/tool/comments
+        run: |
+          dart pub get
+          dart test
+          dart run bin/comments.dart --check
       - run: dart format --output=none --set-exit-if-changed lib test
       - run: flutter analyze
       - run: ./tool/coverage.sh --check 85
