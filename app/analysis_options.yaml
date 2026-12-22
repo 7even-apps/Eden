@@ -1,0 +1,69 @@
+# This file configures the analyzer, which statically analyzes Dart code to
+# check for errors, warnings, and lints.
+# The `analyzer.exclude` block below was written automatically by `flutter pub get`
+# on Flutter 3.47 ("Upgrading analysis_options.yaml to exclude build and platform
+# directories"). Kept: excluding generated output and the platform folders from
+# analysis is correct, and re-running pub get would just add it back.
+analyzer:
+  exclude:
+    - build/**
+    - android/**
+    - ios/**
+    - web/**
+    - windows/**
+    - macos/**
+    - linux/**
+include: package:very_good_analysis/analysis_options.yaml
+
+# Project-local rule overrides on top of very_good_analysis. Each entry
+# carries a one-line rationale so future me knows why it's off.
+linter:
+  rules:
+    # Forcing dartdoc on every public member produces hundreds of "todo:
+    # write a comment" stubs and trains contributors to write filler.
+    # We document modules and non-obvious functions; the rest reads from
+    # the code.
+    public_member_api_docs: false
+
+    # `catch { /* best-effort */ }` is intentional in fan-out paths
+    # (notifications, cleanup jobs) — failure of one channel must not
+    # block the rest. The lint pushes toward `on Exception` which
+    # doesn't match the broad swallow we actually want.
+    avoid_catches_without_on_clauses: false
+
+    # The 80-column limit is uncomfortably tight for Dart code with
+    # explicit type annotations + nested calls. Disabling here keeps the
+    # natural line break decisions in human hands.
+    lines_longer_than_80_chars: false
+
+    # cascade_invocations forces `..` notation that obscures locals; we
+    # prefer explicit receivers in most cases.
+    cascade_invocations: false
+
+    # `static T? tryFromJson(json)` is our canonical parser shape —
+    # nullable return signals "missing required field" without throwing.
+    # `factory T.fromJson` requires non-null return + throw on error,
+    # which is the wrong shape for tolerant deserialization.
+    prefer_constructors_over_static_methods: false
+
+    # `[Name]` references in dartdoc trigger this when the name lives
+    # in a sibling file or different scope. Adding imports just to make
+    # comments resolve isn't worth the churn.
+    comment_references: false
+
+    # `default:` in a switch is a reasonable defensive default for
+    # cases like server-sent strings that may grow over time. The lint
+    # is too aggressive for our use.
+    no_default_cases: false
+
+    # Pubspec convention puts `flutter:` first regardless of alphabet —
+    # the lint wants strict alpha order across all deps, which fights
+    # the SDK norm. Disable rather than reorder.
+    sort_pub_dependencies: false
+
+    # Fire-and-forget UI handlers (onPressed, initState bootstrap,
+    # notification fan-out) intentionally drop the Future. Wrapping
+    # every call in `unawaited()` adds noise without changing behavior.
+    # Promoted by very_good_analysis 10; re-enable case-by-case if we
+    # ever want await semantics there.
+    discarded_futures: false

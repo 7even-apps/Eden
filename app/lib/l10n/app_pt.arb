@@ -1,0 +1,16 @@
+{
+  "@@locale": "pt",
+  "appTitle": "Eden",
+  "appTagline": "Suas plantas, bem cuidadas.",
+  "loginIntro": "Tire uma foto e descubra que planta é e como cuidar dela.",
+  "loginWithGoogle": "Entrar com Google",
+  "loginWithApple": "Entrar com Apple",
+  "loginErrorGeneric": "Não foi possível entrar agora. Tente de novo.",
+  "loginGoogleNotConfigured": "O login com Google ainda não foi configurado neste build.",
+  "loginTerms": "Ao entrar, você concorda com os termos de uso e a política de privacidade do Eden.",
+  "homeTitle": "Meu jardim",
+  "homeEmptyTitle": "Seu jardim ainda está vazio",
+  "homeEmptyBody": "Em breve você vai fotografar uma planta, e o Eden vai dizer que planta é e como cuidar dela.",
+  "homeMenu": "Menu",
+  "signOut": "Sair"
+}

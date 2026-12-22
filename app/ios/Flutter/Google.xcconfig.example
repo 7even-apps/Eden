@@ -1,0 +1,4 @@
+// Copie para ios/Flutter/Google.xcconfig (gitignorado) e preencha.
+// É o client ID iOS do Google ao contrário, o mesmo valor de GOOGLE_IOS_CLIENT_ID
+// invertido: com.googleusercontent.apps.<número>-<hash>
+GOOGLE_REVERSED_CLIENT_ID = com.googleusercontent.apps.000000000000-exemplo
