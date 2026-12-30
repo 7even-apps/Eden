@@ -20,6 +20,21 @@ vive no monorepo `seven`, não aqui.
 - Cada meta só conta como entregue com **commit público e nota de entrega** neste repo.
 - A marca (cores, fontes, broto) é definida no README; o app segue ele (`app/lib/theme/`).
 
+## Acompanhamento: desenho → fatia → PR
+
+Mesmo modelo do Agon e do Dracma. Desenho e planos vivem em `seven-apps/.claude/sdd/cross/eden-desenho/`
+(decisões ED-n, `comportamento/`, `prototipo/`, `handoff.md`).
+
+- **Experiência (protótipo do app inteiro):** https://claude.ai/artifact/LhU6SsGF8HZktsdCSnPwR5 — nenhuma fatia
+  vira código antes de a tela dela estar aprovada ali.
+- **Acompanhamento:** https://claude.ai/artifact/C5WBQ6bTvdiZ8vPk1Lkbfa (slug `59b57b92-df34-46b5-adb5-801995052b2d`;
+  coleções `fases`, `fatias`, `decisoes`, `acoes`, `meta/geral`). Fase = meta do README; fatia = etapa do Roadmap
+  (`M1.1`…); etapas `fluxo` · `plano` · `pr` · `aparelho`.
+- **A cada PR fechado** (merge ou fechado sem merge), no mesmo dia: atualizar a fatia (`etapas.pr` com `Eden#n` ou
+  `seven#n`, SHA do squash e link; estado da fatia e da fase), as `acoes` do dono que o PR abriu ou fechou, as
+  `decisoes` novas e `meta/geral.atualizado`; e uma entrada no `handoff.md`. Teste no aparelho feito pelo dono →
+  `etapas.aparelho`.
+
 ## Idioma
 
 - Prosa, UI, mensagens de commit e docs em pt-BR; identificadores de código em inglês.
